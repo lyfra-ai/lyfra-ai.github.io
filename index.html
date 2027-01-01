@@ -164,7 +164,7 @@
   <p class="sub">Lyfra was built so that your life stays on your phone. There's no Lyfra server, no account and no analytics.</p>
   <div class="priv">
     <div><b>Stored on your phone, encrypted</b>An encrypted database (SQLCipher), with the key in the Android Keystore.</div>
-    <div><b>A relay you run yourself</b>Your AI's questions reach the phone through a small relay on your own free Cloudflare account. It passes messages through and stores nothing.</div>
+    <div><b>Nothing kept in between</b>Your AI's questions reach the phone through a small pass-through service that stores nothing about you. You can host it yourself for free, so nobody else is in the middle.</div>
     <div><b>Phone offline = AI sees nothing</b>Nothing is cached in the cloud. If the phone is off, your AI is told so.</div>
     <div><b>Anonymised for the AI</b>Your name and email never leave the phone, other people's names become initials, and raw SMS text and coordinates stay on the phone.</div>
     <div><b>Keys you control</b>Give a scheduled check-in a read-only key that can talk to you but can't change your data.</div>
@@ -174,11 +174,11 @@
 
 <section id="install" class="alt"><div class="wrap">
   <h2>Install</h2>
-  <p class="sub">Lyfra isn't on the Play Store and won't be: Google doesn't allow apps that read SMS for this kind of use. You install it yourself from the APK file. It takes about five minutes the first time. Prefer it on paper or to send to someone? Get the <a href="downloads/Lyfra-Install.pdf" download>step-by-step install guide (PDF)</a>.</p>
+  <p class="sub">Lyfra isn't on the Play Store and won't be: Google doesn't allow apps that read SMS for this kind of use. You install it yourself from the APK file. It takes about five minutes the first time. Prefer it on paper or to send to someone? Get the <a href="downloads/Lyfra-Quick-Start.pdf" download>quick start guide (PDF)</a>.</p>
 
   <div class="cta" style="margin-bottom:28px">
     <a class="btn" href="downloads/lyfra-latest.apk" download>Download the latest APK</a>
-    <a class="btn ghost" href="downloads/Lyfra-Install.pdf" download>Install guide (PDF)</a>
+    <a class="btn ghost" href="downloads/Lyfra-Quick-Start.pdf" download>Quick start guide (PDF)</a>
     <a class="btn ghost" href="downloads/Lyfra.pdf" download>Feature overview (PDF)</a>
   </div>
 
@@ -194,6 +194,7 @@ apksigner verify --print-certs lyfra-&lt;version&gt;.apk</pre>
 
     <li><h3>If Play Protect blocks it, turn it off just for this install</h3>
       <p>Lyfra asks for SMS and notification access, so Google Play Protect may block it. In some countries, India included, it shows <b>"App blocked to protect your device"</b> with no option to install anyway. This happens to any sideloaded app that asks for these permissions, not just Lyfra.</p>
+      <p><b>Why it is flagged:</b> Lyfra reads SMS and notifications, and it isn't on the Play Store, so Google has not reviewed it. Any app installed from a file that asks for these permissions gets the same warning. Lyfra's code is public, and every release lists the APK's checksum and signing fingerprint so you can check the file is the real one.</p>
       <p><b>First try the safe way:</b> if the warning has <b>More details → Install anyway</b>, use that and leave Play Protect on. Only if there's no such button:</p>
       <ol>
         <li>Open the <b>Play Store</b> → tap your profile picture → <b>Play Protect</b>.</li>
@@ -228,21 +229,17 @@ apksigner verify --print-certs lyfra-&lt;version&gt;.apk</pre>
 
 <section id="connect"><div class="wrap">
   <h2>Connect your AI</h2>
-  <p class="sub">The app works on its own. To let your AI see it, you run your own small relay on Cloudflare's free plan, so nobody else (including us) is ever in the middle. It takes about ten minutes, once.</p>
+  <p class="sub">The app works on its own. To let your AI read your day, pick one of two ways. Both start on the same screen in the app: the setup walkthrough's connection step, or Settings → Your AI → AI connection.</p>
   <ol class="steps">
-    <li><h3>Deploy your relay</h3>
-      <p>On a computer with Node.js:</p>
-      <pre>git clone <span data-repo-text>https://github.com/lyfra-ai/lyfra</span> &amp;&amp; cd lyfra/relay
-npm install
-npx wrangler login                          # free Cloudflare account
-npx wrangler kv namespace create UPDATES    # put the id it prints into wrangler.toml
-npx wrangler deploy                         # prints https://lyfra-relay.&lt;you&gt;.workers.dev</pre>
-      <p class="small">No secrets to create: the relay belongs to the first phone that connects, so do the next step straight away.</p></li>
-    <li><h3>Link your phone</h3>
-      <p>Lyfra → Settings → Your AI → AI connection (the setup walkthrough has the same step): type the relay address, tap <b>Generate token</b>, then <b>Save &amp; sync</b>. Wait until it says <b>● Connected</b>.</p></li>
-    <li><h3>Add the connector to your AI</h3>
-      <p>In Claude: Settings → Connectors → Add custom connector. Name it Lyfra, set the URL to your relay address with <code>/mcp</code> on the end, choose OAuth, and connect. A Lyfra sign-in page opens: in the app tap <b>Copy key</b> and paste it there. (Or tap <b>Copy link</b> in the app and paste that whole link as the URL, with no sign-in. It contains your key, so never post it.) ChatGPT and other MCP assistants work the same way.</p>
-      <p class="small">Every step with pictures, the first message to send and what to do when something doesn't connect: <a href="downloads/Lyfra-Install.pdf">install and connect guide (PDF)</a>.</p></li>
+    <li><h3>Easiest: try it free for 2 weeks</h3>
+      <p>Tap <b>Try free for 2 weeks</b>, then <b>Start trial</b>. The app sets everything up for you. Wait until it says <b>● Connected</b>.</p>
+      <p class="small">The trial runs on a server kept by Lyfra's developer and ends after 14 days. It stores none of your data, but your AI's questions and your phone's answers pass through it in readable form, so for those two weeks you are trusting its operator.</p></li>
+    <li><h3>Or host your own, free</h3>
+      <p>Everything you need is in the source code, with step-by-step instructions. It takes about ten minutes, once, on a computer, and then nobody else (including us) is in the middle.</p>
+      <p class="small"><a data-repo="#2-connect-your-ai-optional-10-minutes" href="https://github.com/lyfra-ai/lyfra#2-connect-your-ai-optional-10-minutes">Open the instructions on GitHub</a></p></li>
+    <li><h3>Add Lyfra to your AI</h3>
+      <p>In the app, tap <b>Copy link</b>. In Claude, open <a href="https://claude.ai/customize/connectors">claude.ai/customize/connectors</a>, then <b>+ Add</b> → <b>Add custom connector</b>. Name it Lyfra, paste the link as the URL, and add it. This works on every Claude plan, Free included (Free allows one custom connector). ChatGPT and other MCP assistants work the same way.</p>
+      <p class="small">The link contains your key, so never post or share it.</p></li>
   </ol>
   <p class="sub" style="margin-top:8px">Then just ask: "How's my day looking?"</p>
 </div></section>
@@ -250,7 +247,8 @@ npx wrangler deploy                         # prints https://lyfra-relay.&lt;you
 <footer><div class="wrap">
   <img src="logo.svg" alt="" width="28" height="28" style="vertical-align:middle;border-radius:7px"> Lyfra · free and open source under AGPL-3.0 · public beta, tested daily on a Samsung phone with Indian banks.<br>
   <span class="gh-only">Found a bug, or your bank's SMS isn't read correctly? <a data-repo="/issues" href="https://github.com/lyfra-ai/lyfra/issues">Open an issue on GitHub</a>.<br></span>
-  <span class="gh-only"><a data-repo="" href="https://github.com/lyfra-ai/lyfra">Source code</a> · <a data-repo="/releases" href="https://github.com/lyfra-ai/lyfra/releases">Releases</a> · </span><a href="downloads/lyfra-latest.apk">Download</a> · <a href="downloads/SHA256SUMS.txt">Checksums</a> · <a href="features/index.html">All features</a> · <a href="downloads/Lyfra-Install.pdf">Install guide (PDF)</a> · <a href="downloads/Lyfra-Capabilities.pdf">Everything it can do (PDF)</a><span class="gh-only"> · <a data-repo="/blob/main/LICENSE" href="https://github.com/lyfra-ai/lyfra/blob/main/LICENSE">License</a></span><br>
+  <span class="gh-only"><a data-repo="" href="https://github.com/lyfra-ai/lyfra">Source code</a> · <a data-repo="/releases" href="https://github.com/lyfra-ai/lyfra/releases">Releases</a> · </span><a href="downloads/lyfra-latest.apk">Download</a> · <a href="downloads/SHA256SUMS.txt">Checksums</a> · <a href="features/index.html">All features</a> · <a href="downloads/Lyfra-Quick-Start.pdf">Quick start guide (PDF)</a> · <a href="downloads/Lyfra-Capabilities.pdf">Everything it can do (PDF)</a><span class="gh-only"> · <a data-repo="/blob/main/LICENSE" href="https://github.com/lyfra-ai/lyfra/blob/main/LICENSE">License</a></span><br>
+  Lyfra is free. If it helps you, you can <a href="https://buymeacoffee.com/shubhang">buy me a coffee</a> ☕<br>
   App screenshots are from the real app, chats and notifications are drawn examples; every name, place, amount, task, meeting and health detail in them is made up.
 </div></footer>
 <script src="gh.js" defer></script>
