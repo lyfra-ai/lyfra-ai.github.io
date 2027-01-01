@@ -9,3 +9,9 @@
     document.querySelectorAll("a.gh .count").forEach(function (el) { el.textContent = j.stargazers_count.toLocaleString(); el.hidden = false; });
   }).catch(function () {});
 })();
+
+// Screenshots open at full size in a new tab, so their text can be read.
+document.querySelectorAll(".gallery img, .shot img, .phones img, .tonephone img").forEach(function (img) {
+  img.title = "Open full size";
+  img.addEventListener("click", function () { window.open(img.currentSrc || img.src, "_blank", "noopener"); });
+});
