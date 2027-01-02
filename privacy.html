@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy policy · Lyfra</title>
+<meta name="description" content="What the Lyfra Android app collects, where it is kept, what leaves your phone and how to delete it.">
+<link rel="icon" type="image/svg+xml" href="logo.svg">
+<meta name="theme-color" content="#1e1b4b">
+<link rel="stylesheet" href="style.css">
+<link rel="canonical" href="https://lyfra-ai.github.io/privacy.html">
+<style>
+  .policy { max-width:760px }
+  .policy h3 { color:var(--navy); margin:30px 0 8px; font-size:1.15rem }
+  .policy p, .policy li { color:var(--muted); line-height:1.6 }
+  .policy ul { padding-left:22px }
+  .policy li { margin:6px 0 }
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="brand" href="index.html"><img src="logo.svg" alt="">LYFRA</a>
+  <div class="links"><a href="features/index.html">Features</a><a href="index.html#privacy">Privacy</a><a href="index.html#install">Install</a><a href="index.html#connect">Connect your AI</a></div>
+</div></nav>
+
+<section><div class="wrap policy">
+  <h2>Privacy policy</h2>
+  <p class="sub">For the Lyfra Android app (package <code>app.lyfra</code>), from Google Play or from this website. Last updated 2 January 2027.</p>
+
+  <p>Lyfra is a personal app that keeps a picture of your day on your own phone and, if you choose, lets your own AI assistant ask the phone about it. There is no Lyfra account, no advertising and no analytics or tracking in the app.</p>
+
+  <h3>What the app reads</h3>
+  <p>Only the sources you switch on during setup or in Settings. Each one can be switched off again at any time.</p>
+  <ul>
+    <li><b>Health Connect:</b> steps, exercise, sleep, heart rate, heart rate variability, weight and body measurements, nutrition and water, written there by apps such as Fitbit, Samsung Health or Google Fit. Lyfra only reads this data. It is used to show your health, sleep and recovery screens and to answer your assistant's questions about them.</li>
+    <li><b>Notifications:</b> from the apps you pick, to recognise payments, bills, deliveries and trips.</li>
+    <li><b>Calendar:</b> your events, to show your day and time reminders around meetings.</li>
+    <li><b>App usage:</b> screen time per app, for the screen time page and the limits you set.</li>
+    <li><b>What you enter yourself or through your assistant:</b> meals, workouts, tasks, goals, notes, mood, and a health file (conditions, medicines, reports you upload).</li>
+    <li><b>Only in the version downloaded from this website, not the Google Play version:</b> bank SMS (amount, payee, bank and category only; the message text is not stored), the call log, location, and a count of photos taken.</li>
+  </ul>
+
+  <h3>Where it is kept</h3>
+  <p>On your phone, in an encrypted database (SQLCipher, AES-256) whose key is protected by the Android Keystore. Uploaded report pages and photos are stored as encrypted files. Android's cloud backup is switched off for the app. Backups are only made when you ask for one, to a file you choose, encrypted with your passphrase.</p>
+  <p>We do not have a copy of your data.</p>
+
+  <h3>What leaves your phone</h3>
+  <ul>
+    <li><b>Your AI assistant, if you connect one.</b> This is optional and off until you set it up. When your assistant asks a question, the phone sends the answer through a small pass-through service over an encrypted connection (TLS). Before anything is sent, the phone removes your name and email addresses, turns other people's names into initials, and replaces coordinates with labels such as "home". The pass-through service keeps answers in memory only while they pass and does not store them. Its hosting provider (Cloudflare) could technically see them in transit. Your assistant's provider (for example Anthropic for Claude) receives the answers it asked for, under its own privacy terms.</li>
+    <li><b>The free 2-week trial.</b> If you start the trial in the app, the pass-through service is one run by Lyfra's developer instead of your own. It stores none of your health or personal data; it keeps only what it needs to run the trial: a random ID for your phone, when the trial started, and when the phone last connected or dropped.</li>
+    <li><b>Weather.</b> To show a forecast, your area rounded to about 10 km is sent to Open-Meteo to get a forecast.</li>
+    <li><b>Feedback you send.</b> If you use the Feedback page, the text you type (and a crash report, if you choose to send one) goes to Lyfra's developer and is kept as a private issue so it can be fixed. To limit abuse, a count per IP address is kept for up to two days.</li>
+    <li><b>Update checks.</b> The version from this website asks GitHub whether a newer release exists. The Google Play version is updated by Google Play.</li>
+  </ul>
+  <p>Nothing else is sent. Your data is not sold, not shared for advertising, and not used to decide credit, insurance or employment.</p>
+
+  <h3>Health data</h3>
+  <p>Data read from Health Connect is used only to provide the features you see in the app and to answer your own assistant when you have connected one. It is not used for advertising and is not transferred to anyone else. Lyfra is not a medical device and does not give medical advice.</p>
+
+  <h3>Keeping and deleting</h3>
+  <ul>
+    <li>Data stays on your phone until you delete it. Uninstalling the app, or clearing its storage in Android settings, deletes all of it.</li>
+    <li>You can switch off any source in Settings, and remove Lyfra's Health Connect access in the Health Connect app.</li>
+    <li>You can disconnect your assistant in Settings, which stops anything leaving the phone.</li>
+    <li>To have feedback you sent deleted, ask through the contact link below.</li>
+  </ul>
+
+  <h3>Children</h3>
+  <p>Lyfra is meant for adults and is not directed at children.</p>
+
+  <h3>Changes</h3>
+  <p>If this policy changes, the new version is published on this page with a new date.</p>
+
+  <h3>Contact</h3>
+  <p>Questions or requests: <a href="https://github.com/lyfra-ai/lyfra/issues">open an issue on GitHub</a>. For a security problem, use "Report a vulnerability" in the <a href="https://github.com/lyfra-ai/lyfra/security">repository's Security tab</a>. The app's source code is public at <a href="https://github.com/lyfra-ai/lyfra">github.com/lyfra-ai/lyfra</a>.</p>
+</div></section>
+
+<footer><div class="wrap">
+  <img src="logo.svg" alt="" width="28" height="28" style="vertical-align:middle;border-radius:7px"> Lyfra · free and open source under AGPL-3.0.<br>
+  <a href="index.html">Home</a> · <a href="features/index.html">All features</a> · <a href="https://github.com/lyfra-ai/lyfra">Source code</a>
+</div></footer>
+</body>
+</html>
